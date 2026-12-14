@@ -5,6 +5,7 @@ import android.view.KeyEvent
 import android.view.inputmethod.EditorInfo
 import android.widget.Button
 import android.widget.EditText
+import android.widget.ImageButton
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
@@ -28,6 +29,8 @@ class MainActivity : AppCompatActivity() {
         geckoView = findViewById(R.id.gecko_view)
         urlInput = findViewById(R.id.url_input)
         goButton = findViewById(R.id.go_button)
+        val homeButton = findViewById<ImageButton?>(R.id.home_button)
+        homeButton?.setOnClickListener { finish() }
 
         val runtime = GeckoRuntime.create(applicationContext)
         session = GeckoSession()
@@ -38,6 +41,12 @@ class MainActivity : AppCompatActivity() {
         }
         session.open(runtime)
         geckoView.setSession(session)
+
+        val initialUrl = intent.getStringExtra("url")
+        if (!initialUrl.isNullOrBlank()) {
+            urlInput.setText(initialUrl)
+            session.loadUri(initialUrl)
+        }
 
         goButton.setOnClickListener { loadUrl() }
 
