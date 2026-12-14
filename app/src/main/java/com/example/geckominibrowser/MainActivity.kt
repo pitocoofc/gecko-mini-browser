@@ -18,6 +18,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var urlInput: EditText
     private lateinit var goButton: Button
     private lateinit var session: GeckoSession
+    private var canGoBack = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
@@ -30,6 +31,11 @@ class MainActivity : AppCompatActivity() {
 
         val runtime = GeckoRuntime.create(applicationContext)
         session = GeckoSession()
+        session.navigationDelegate = object : GeckoSession.NavigationDelegate {
+            override fun onCanGoBack(session: GeckoSession, canGoBack: Boolean) {
+                this@MainActivity.canGoBack = canGoBack
+            }
+        }
         session.open(runtime)
         geckoView.setSession(session)
 
@@ -47,7 +53,7 @@ class MainActivity : AppCompatActivity() {
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
-                if (session.canGoBack()) {
+                if (canGoBack) {
                     session.goBack()
                 } else {
                     finish()
