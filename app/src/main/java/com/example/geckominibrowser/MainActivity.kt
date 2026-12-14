@@ -1,5 +1,7 @@
 package com.example.geckominibrowser
 
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.view.KeyEvent
 import android.view.inputmethod.EditorInfo
@@ -18,7 +20,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var geckoView: GeckoView
     private lateinit var urlInput: EditText
     private lateinit var goButton: Button
-    private lateinit var session: GeckoSession
+    private var session: GeckoSession? = null
     private var canGoBack = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -32,21 +34,23 @@ class MainActivity : AppCompatActivity() {
         val homeButton = findViewById<ImageButton?>(R.id.home_button)
         homeButton?.setOnClickListener { finish() }
 
-        val runtime = GeckoRuntime.create(applicationContext)
-        session = GeckoSession()
-        session.navigationDelegate = object : GeckoSession.NavigationDelegate {
+        // GeckoRuntime can only be initialized once per process.
+        // Creating a second runtime throws and closes the app ("internal error").
+        val runtime = sRuntime ?: GeckoRuntime.create(applicationContext).also { sRuntime = it }
+
+        val newSession = GeckoSession()
+        session = newSession
+        newSession.navigationDelegate = object : GeckoSession.NavigationDelegate {
             override fun onCanGoBack(session: GeckoSession, canGoBack: Boolean) {
                 this@MainActivity.canGoBack = canGoBack
             }
         }
-        session.open(runtime)
-        geckoView.setSession(session)
+        // Workaround for Bug 1758212 (some pages crash without a content delegate).
+        newSession.contentDelegate = object : GeckoSession.ContentDelegate {}
+        newSession.open(runtime)
+        geckoView.setSession(newSession)
 
-        val initialUrl = intent.getStringExtra("url")
-        if (!initialUrl.isNullOrBlank()) {
-            urlInput.setText(initialUrl)
-            session.loadUri(initialUrl)
-        }
+        loadInitialUrl(intent)
 
         goButton.setOnClickListener { loadUrl() }
 
@@ -62,8 +66,9 @@ class MainActivity : AppCompatActivity() {
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
-                if (canGoBack) {
-                    session.goBack()
+                val current = session
+                if (canGoBack && current != null && current.isOpen) {
+                    current.goBack()
                 } else {
                     finish()
                 }
@@ -71,14 +76,48 @@ class MainActivity : AppCompatActivity() {
         })
     }
 
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        loadInitialUrl(intent)
+    }
+
+    private fun loadInitialUrl(source: Intent?) {
+        val initialUrl = source?.getStringExtra("url")
+        if (!initialUrl.isNullOrBlank()) {
+            urlInput.setText(initialUrl)
+            session?.takeIf { it.isOpen }?.loadUri(initialUrl)
+        }
+    }
+
     private fun loadUrl() {
         val input = urlInput.text.toString().trim()
         if (input.isEmpty()) return
-        val url = if (input.startsWith("http://") || input.startsWith("https://")) {
-            input
-        } else {
-            "https://$input"
+        val current = session?.takeIf { it.isOpen } ?: return
+        val url = when {
+            input.startsWith("http://") || input.startsWith("https://") -> input
+            input.contains(".") && !input.contains(" ") -> "https://$input"
+            else -> SearchEngine.GOOGLE.template.format(Uri.encode(input))
         }
-        session.loadUri(url)
+        current.loadUri(url)
+    }
+
+    override fun onDestroy() {
+        // Free the page and the native objects before the view goes away.
+        // Without this, every visit leaks a session and memory grows until the app is killed.
+        session?.navigationDelegate = null
+        session?.contentDelegate = null
+        if (::geckoView.isInitialized) {
+            geckoView.releaseSession()
+        }
+        session?.close()
+        session = null
+        super.onDestroy()
+    }
+
+    companion object {
+        // Lives for the whole process lifetime; never create a second runtime.
+        @Volatile
+        private var sRuntime: GeckoRuntime? = null
     }
 }
