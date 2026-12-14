@@ -1,4 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Gecko Mini Browser</string>
+    <string name="home_headline">Onde vamos hoje?</string>
+    <string name="search_hint">Pesquisar...</string>
+    <string name="header_search_hint">Pesquisar ou digitar URL</string>
+    <string name="quick_access">Acesso Rápido</string>
+    <string name="favorites">Favoritos</string>
+    <string name="discover">Descobrir</string>
+    <string name="discover_subtitle">Tendências e Notícias</string>
 </resources>
