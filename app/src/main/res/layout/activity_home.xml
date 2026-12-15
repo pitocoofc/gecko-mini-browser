@@ -13,7 +13,7 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:padding="12dp"
-        android:background="#0F0F0F"
+        android:background="@color/bar_bg"
         android:gravity="center_vertical">
 
         <LinearLayout
@@ -42,7 +42,7 @@
                 android:layout_weight="1"
                 android:layout_marginStart="8dp"
                 android:text="@string/header_search_hint"
-                android:textColor="@color/on_surface_muted"
+                android:textColor="?android:attr/textColorSecondary"
                 android:textSize="14sp"
                 android:maxLines="1" />
 
@@ -73,6 +73,7 @@
                 android:layout_height="22dp"
                 android:layout_gravity="center"
                 android:src="@drawable/ic_settings"
+                android:tint="?android:attr/textColorPrimary"
                 android:contentDescription="@string/settings" />
         </FrameLayout>
 
@@ -88,6 +89,7 @@
                 android:layout_height="24dp"
                 android:layout_gravity="center"
                 android:src="@drawable/ic_more_vert"
+                android:tint="?android:attr/textColorPrimary"
                 android:contentDescription="@null" />
         </FrameLayout>
 
@@ -103,6 +105,7 @@
                 android:layout_height="24dp"
                 android:layout_gravity="center"
                 android:src="@drawable/ic_tabs"
+                android:tint="?android:attr/textColorPrimary"
                 android:contentDescription="@null" />
             <TextView
                 android:id="@+id/tabs_badge"
@@ -118,227 +121,227 @@
         </FrameLayout>
     </LinearLayout>
 
-    <androidx.core.widget.NestedScrollView
-        android:id="@+id/home_scroll"
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/news_swipe"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"
-        android:clipToPadding="false"
-        android:fillViewport="true">
+        android:layout_weight="1">
 
-        <LinearLayout
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/home_scroll"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:paddingBottom="16dp">
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:fillViewport="true">
 
-            <!-- Brand block -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:gravity="center_horizontal"
-                android:layout_marginTop="24dp"
-                android:paddingStart="20dp"
-                android:paddingEnd="20dp">
+                android:paddingBottom="16dp">
 
-                <ImageView
-                    android:id="@+id/logo_view"
-                    android:layout_width="72dp"
-                    android:layout_height="72dp"
-                    android:background="@drawable/ic_logo"
-                    android:contentDescription="@null" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:text="@string/home_headline"
-                    android:textColor="@color/on_background"
-                    android:textSize="24sp"
-                    android:textStyle="bold"
-                    android:letterSpacing="0.02" />
-
-                <LinearLayout
-                    android:id="@+id/central_search_pill"
-                    android:layout_width="match_parent"
-                    android:layout_height="56dp"
-                    android:layout_marginTop="20dp"
-                    android:orientation="horizontal"
-                    android:background="@drawable/bg_search_pill"
-                    android:gravity="center_vertical"
-                    android:elevation="6dp"
-                    android:outlineProvider="background"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="8dp">
-
-                    <ImageView
-                        android:id="@+id/central_search_icon"
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:src="@drawable/ic_search"
-                        android:contentDescription="@null"
-                        android:clickable="true"
-                        android:focusable="true" />
-
-                    <EditText
-                        android:id="@+id/central_search_input"
-                        android:layout_width="0dp"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1"
-                        android:layout_marginStart="10dp"
-                        android:background="@null"
-                        android:hint="@string/search_hint"
-                        android:textColor="@color/on_background"
-                        android:textColorHint="@color/on_surface_muted"
-                        android:textSize="16sp"
-                        android:singleLine="true"
-                        android:imeOptions="actionSearch"
-                        android:inputType="text" />
-
-                    <ImageView
-                        android:id="@+id/central_search_clear"
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:padding="10dp"
-                        android:src="@drawable/ic_clear"
-                        android:visibility="gone"
-                        android:contentDescription="@null"
-                        android:clickable="true"
-                        android:focusable="true" />
-                </LinearLayout>
-            </LinearLayout>
-
-            <!-- Quick access -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="28dp"
-                android:orientation="horizontal"
-                android:paddingStart="20dp"
-                android:paddingEnd="20dp">
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="@string/quick_access"
-                    android:textColor="@color/on_background"
-                    android:textSize="18sp"
-                    android:textStyle="bold" />
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/favorites"
-                    android:textColor="@color/on_surface_muted"
-                    android:textSize="14sp" />
-            </LinearLayout>
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/quick_access_recycler"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:paddingStart="12dp"
-                android:paddingEnd="12dp"
-                android:clipToPadding="false" />
-
-            <!-- News feed -->
-            <LinearLayout
-                android:id="@+id/news_section"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="28dp"
-                android:orientation="vertical">
-
+                <!-- Brand block -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
+                    android:gravity="center_horizontal"
+                    android:layout_marginTop="24dp"
                     android:paddingStart="20dp"
                     android:paddingEnd="20dp">
+
+                    <ImageView
+                        android:id="@+id/logo_view"
+                        android:layout_width="72dp"
+                        android:layout_height="72dp"
+                        android:background="@drawable/ic_logo"
+                        android:contentDescription="@null" />
+
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/discover"
-                        android:textColor="@color/on_background"
+                        android:layout_marginTop="16dp"
+                        android:text="@string/home_headline"
+                        android:textColor="?android:attr/textColorPrimary"
+                        android:textSize="24sp"
+                        android:textStyle="bold"
+                        android:letterSpacing="0.02" />
+
+                    <LinearLayout
+                        android:id="@+id/central_search_pill"
+                        android:layout_width="match_parent"
+                        android:layout_height="56dp"
+                        android:layout_marginTop="20dp"
+                        android:orientation="horizontal"
+                        android:background="@drawable/bg_search_pill"
+                        android:gravity="center_vertical"
+                        android:elevation="6dp"
+                        android:outlineProvider="background"
+                        android:paddingStart="16dp"
+                        android:paddingEnd="8dp">
+
+                        <ImageView
+                            android:id="@+id/central_search_icon"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:src="@drawable/ic_search"
+                            android:contentDescription="@null"
+                            android:clickable="true"
+                            android:focusable="true" />
+
+                        <EditText
+                            android:id="@+id/central_search_input"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:layout_marginStart="10dp"
+                            android:background="@null"
+                            android:hint="@string/search_hint"
+                            android:textColor="?android:attr/textColorPrimary"
+                            android:textColorHint="?android:attr/textColorHint"
+                            android:textSize="16sp"
+                            android:singleLine="true"
+                            android:imeOptions="actionSearch"
+                            android:inputType="text" />
+
+                        <ImageView
+                            android:id="@+id/central_search_clear"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:padding="10dp"
+                            android:src="@drawable/ic_clear"
+                            android:visibility="gone"
+                            android:contentDescription="@null"
+                            android:clickable="true"
+                            android:focusable="true" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Quick access -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="28dp"
+                    android:orientation="horizontal"
+                    android:paddingStart="20dp"
+                    android:paddingEnd="20dp">
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/quick_access"
+                        android:textColor="?android:attr/textColorPrimary"
                         android:textSize="18sp"
                         android:textStyle="bold" />
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:text="@string/discover_subtitle"
-                        android:textColor="@color/on_surface_muted"
+                        android:text="@string/favorites"
+                        android:textColor="?android:attr/textColorSecondary"
                         android:textSize="14sp" />
                 </LinearLayout>
 
                 <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/category_recycler"
+                    android:id="@+id/quick_access_recycler"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="14dp"
-                    android:paddingStart="20dp"
-                    android:paddingEnd="20dp"
-                    android:orientation="horizontal"
+                    android:layout_marginTop="12dp"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
                     android:clipToPadding="false" />
 
-                <ProgressBar
-                    android:id="@+id/news_progress"
-                    android:layout_width="36dp"
-                    android:layout_height="36dp"
-                    android:layout_gravity="center_horizontal"
-                    android:layout_marginTop="32dp"
-                    android:visibility="gone" />
-
+                <!-- News feed -->
                 <LinearLayout
-                    android:id="@+id/news_error"
+                    android:id="@+id/news_section"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:gravity="center_horizontal"
-                    android:padding="24dp"
-                    android:visibility="gone">
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/news_empty"
-                        android:textColor="@color/on_surface_muted"
-                        android:textSize="14sp"
-                        android:gravity="center" />
-                    <Button
-                        android:id="@+id/news_retry"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:text="@string/news_retry" />
-                </LinearLayout>
+                    android:layout_marginTop="28dp"
+                    android:orientation="vertical">
 
-                <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
-                    android:id="@+id/news_swipe"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="14dp"
-                    android:paddingStart="20dp"
-                    android:paddingEnd="20dp">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingStart="20dp"
+                        android:paddingEnd="20dp">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/discover"
+                            android:textColor="?android:attr/textColorPrimary"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="@string/discover_subtitle"
+                            android:textColor="?android:attr/textColorSecondary"
+                            android:textSize="14sp" />
+                    </LinearLayout>
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/category_recycler"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:paddingStart="20dp"
+                        android:paddingEnd="20dp"
+                        android:orientation="horizontal"
+                        android:clipToPadding="false" />
+
+                    <ProgressBar
+                        android:id="@+id/news_progress"
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_marginTop="32dp"
+                        android:visibility="gone" />
+
+                    <LinearLayout
+                        android:id="@+id/news_error"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:gravity="center_horizontal"
+                        android:padding="24dp"
+                        android:visibility="gone">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/news_empty"
+                            android:textColor="?android:attr/textColorSecondary"
+                            android:textSize="14sp"
+                            android:gravity="center" />
+                        <Button
+                            android:id="@+id/news_retry"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:text="@string/news_retry" />
+                    </LinearLayout>
 
                     <androidx.recyclerview.widget.RecyclerView
                         android:id="@+id/news_recycler"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:paddingStart="20dp"
+                        android:paddingEnd="20dp"
                         android:clipToPadding="false" />
-                </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
-                <Button
-                    android:id="@+id/news_load_more"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center_horizontal"
-                    android:layout_marginTop="4dp"
-                    android:text="@string/news_load_more"
-                    android:visibility="gone" />
+                    <Button
+                        android:id="@+id/news_load_more"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_marginTop="4dp"
+                        android:text="@string/news_load_more"
+                        android:visibility="gone" />
+                </LinearLayout>
             </LinearLayout>
-        </LinearLayout>
-    </androidx.core.widget.NestedScrollView>
+        </androidx.core.widget.NestedScrollView>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
     <!-- Bottom navigation -->
     <View
@@ -351,7 +354,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:background="#0F0F0F"
+        android:background="@color/bar_bg"
         android:gravity="center">
 
         <LinearLayout

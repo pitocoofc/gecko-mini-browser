@@ -1,22 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="background">#0A0A0A</color>
-    <color name="surface">#1E1E1E</color>
-    <color name="surface_variant">#2A2A2A</color>
-    <color name="on_background">#FFFFFF</color>
-    <color name="on_surface_muted">#AAAAAA</color>
-    <color name="accent">#BB86FC</color>
+    <!-- Cores do tema claro (o tema escuro fica em values-night). -->
+    <color name="background">#F5F5F7</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_variant">#E8E8EC</color>
+    <color name="on_background">#111111</color>
+    <color name="on_surface_muted">#5F5F5F</color>
+    <color name="accent">#7C4DFF</color>
+    <color name="bar_bg">#FFFFFF</color>
+    <color name="pill_bg">#E8E8EC</color>
 
-    <color name="accent_purple">#BB86FC</color>
-    <color name="accent_blue">#4C8DFF</color>
-    <color name="accent_green">#4CAF50</color>
-    <color name="accent_orange">#FF9800</color>
-    <color name="accent_pink">#FF4081</color>
+    <color name="accent_purple">#7C4DFF</color>
+    <color name="accent_blue">#1E6FEB</color>
+    <color name="accent_green">#2E7D32</color>
+    <color name="accent_orange">#EF6C00</color>
+    <color name="accent_pink">#D81B60</color>
 
-    <color name="bg_pure_black">#000000</color>
-    <color name="bg_dark_gray">#0A0A0A</color>
-    <color name="bg_graphite">#121212</color>
+    <color name="bg_pure_black">#FFFFFF</color>
+    <color name="bg_dark_gray">#F7F7F7</color>
+    <color name="bg_graphite">#ECECEC</color>
 
-    <color name="nav_inactive">#888888</color>
-    <color name="divider">#2A2A2A</color>
+    <color name="nav_inactive">#777777</color>
+    <color name="divider">#DDDDDD</color>
 </resources>

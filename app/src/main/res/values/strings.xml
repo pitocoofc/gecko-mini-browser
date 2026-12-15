@@ -41,4 +41,9 @@
     <string name="history_cleared">Histórico limpo</string>
     <string name="biometric_title">Desbloquear o navegador</string>
     <string name="biometric_subtitle">Confirme sua identidade</string>
+    <string name="share_app_text">Gecko Mini Browser</string>
+    <string name="external_open_title">Abrir link externo</string>
+    <string name="external_open_message">Abrir este link no navegador externo?</string>
+    <string name="external_open_yes">Abrir fora</string>
+    <string name="external_open_no">Abrir no app</string>
 </resources>

@@ -14,7 +14,7 @@ import androidx.preference.EditTextPreference
 import androidx.preference.ListPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
-import androidx.preference.SwitchPreferenceCompat
+import androidx.preference.SeekBarPreference
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -77,12 +77,18 @@ class SettingsFragment : PreferenceFragmentCompat() {
         if (uri == null) return@registerForActivityResult
         val folder = uri.toString()
         Prefs.get(requireContext()).edit().putString(PrefsKeys.DOWNLOAD_DIR, folder).apply()
-        findPreference<Preference>("pref_download_dir")?.summary = folder
+        findPreference<Preference>(PrefsKeys.DOWNLOAD_DIR)?.summary = folder
     }
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         setPreferencesFromResource(R.xml.preferences, rootKey)
         val prefs = Prefs.get(requireContext())
+
+        if (!prefs.contains(PrefsKeys.NEWS_CATEGORIES)) {
+            prefs.edit()
+                .putStringSet(PrefsKeys.NEWS_CATEGORIES, PrefsKeys.DEFAULT_NEWS_CATEGORIES)
+                .apply()
+        }
 
         // Aparência: aplica imediatamente
         findPreference<ListPreference>(PrefsKeys.THEME)?.setOnPreferenceChangeListener { _, value ->
@@ -96,20 +102,24 @@ class SettingsFragment : PreferenceFragmentCompat() {
             )
             true
         }
-        findPreference<ListPreference>(PrefsKeys.ACCENT)?.setOnPreferenceChangeListener { _, _ ->
-            activity?.recreate()
+        findPreference<ListPreference>(PrefsKeys.ACCENT)?.setOnPreferenceChangeListener { _, value ->
+            prefs.edit().putString(PrefsKeys.ACCENT, value.toString()).apply()
+            recreateActivity()
             true
         }
-        findPreference<ListPreference>(PrefsKeys.BACKGROUND)?.setOnPreferenceChangeListener { _, _ ->
-            activity?.recreate()
+        findPreference<ListPreference>(PrefsKeys.BACKGROUND)?.setOnPreferenceChangeListener { _, value ->
+            prefs.edit().putString(PrefsKeys.BACKGROUND, value.toString()).apply()
+            recreateActivity()
             true
         }
-        findPreference<ListPreference>(PrefsKeys.STATUS_BAR)?.setOnPreferenceChangeListener { _, _ ->
-            activity?.recreate()
+        findPreference<ListPreference>(PrefsKeys.STATUS_BAR)?.setOnPreferenceChangeListener { _, value ->
+            prefs.edit().putString(PrefsKeys.STATUS_BAR, value.toString()).apply()
+            recreateActivity()
             true
         }
-        findPreference<Preference>(PrefsKeys.FONT_SCALE)?.setOnPreferenceChangeListener { _, _ ->
-            activity?.recreate()
+        findPreference<SeekBarPreference>(PrefsKeys.FONT_SCALE)?.setOnPreferenceChangeListener { _, value ->
+            prefs.edit().putInt(PrefsKeys.FONT_SCALE, (value as? Int) ?: 100).apply()
+            recreateActivity()
             true
         }
 
@@ -155,7 +165,7 @@ class SettingsFragment : PreferenceFragmentCompat() {
         }
 
         findPreference<Preference>(PrefsKeys.ACTION_CLEAR_HISTORY)?.setOnPreferenceClickListener {
-            prefs.edit().remove("history_entries").apply()
+            HistoryStore.clear(requireContext())
             toast(getString(R.string.history_cleared))
             true
         }
@@ -234,6 +244,11 @@ class SettingsFragment : PreferenceFragmentCompat() {
         }
     }
 
+    private fun recreateActivity() {
+        val act = activity ?: return
+        act.window.decorView.post { if (!act.isFinishing && !act.isDestroyed) act.recreate() }
+    }
+
     private fun openUrl(url: String) {
         try {
             startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
@@ -245,6 +260,7 @@ class SettingsFragment : PreferenceFragmentCompat() {
     private fun showLicenses() {
         val webView = WebView(requireContext())
         webView.setBackgroundColor(0xFF0A0A0A.toInt())
+        webView.settings.javaScriptEnabled = false
         webView.loadUrl("file:///android_asset/licenses.html")
         val dialog: Dialog = AlertDialog.Builder(requireContext())
             .setTitle("Licenças open-source")

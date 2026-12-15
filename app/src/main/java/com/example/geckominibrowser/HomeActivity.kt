@@ -18,7 +18,6 @@ import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageView
-import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.TextView
 import android.widget.Toast
@@ -65,7 +64,7 @@ class HomeActivity : BaseActivity() {
     private var selectedCategory = 0
     private var allNews: List<NewsItem> = emptyList()
     private var shownNews = 0
-    private var loadingNews = false
+    private var newsRequestSeq = 0
     private var prefsSnapshot: String = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -99,6 +98,10 @@ class HomeActivity : BaseActivity() {
 
     private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
 
+    private fun isNightMode(): Boolean =
+        (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
+            Configuration.UI_MODE_NIGHT_YES
+
     private fun setupInsets() {
         val header = findViewById<View>(R.id.home_header)
         val pad = dp(12)
@@ -113,9 +116,8 @@ class HomeActivity : BaseActivity() {
             }
             insets
         }
-        val nightMask = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
-        val isDark = nightMask == Configuration.UI_MODE_NIGHT_YES
-        WindowInsetsControllerCompat(window, window.decorView).isAppearanceLightStatusBars = !isDark
+        WindowInsetsControllerCompat(window, window.decorView).isAppearanceLightStatusBars =
+            !isNightMode()
         ViewCompat.requestApplyInsets(root)
     }
 
@@ -136,7 +138,9 @@ class HomeActivity : BaseActivity() {
         findViewById<View>(R.id.header_more).setOnClickListener {
             showMoreMenu()
         }
-        findViewById<View>(R.id.header_tabs).setOnClickListener { openBrowser(null) }
+        findViewById<View>(R.id.header_tabs).setOnClickListener {
+            openBrowser(SearchEngine.homeUrl(this))
+        }
     }
 
     private fun showMoreMenu() {
@@ -148,7 +152,10 @@ class HomeActivity : BaseActivity() {
                     1 -> {
                         scroll.post { scroll.smoothScrollTo(0, newsSection.top) }
                     }
-                    else -> startActivity(Intent(this, SettingsActivity::class.java))
+                    else -> startActivity(
+                        Intent(this, SettingsActivity::class.java)
+                            .putExtra(SettingsActivity.EXTRA_ROOT_KEY, "cat_about")
+                    )
                 }
             }
             .show()
@@ -231,7 +238,7 @@ class HomeActivity : BaseActivity() {
     private fun submitCentralSearch() {
         val text = searchInput.text.toString().trim()
         if (text.isEmpty()) {
-            openBrowser(null)
+            openBrowser(SearchEngine.homeUrl(this))
             return
         }
         openBrowser(SearchEngine.buildUrl(this, text))
@@ -310,12 +317,11 @@ class HomeActivity : BaseActivity() {
         val prefs = Prefs.get(this)
         val showFeed = prefs.getBoolean(PrefsKeys.SHOW_FEED, true)
         newsSection.visibility = if (showFeed) View.VISIBLE else View.GONE
-        if (!showFeed) return
 
         categories.clear()
         categories.add(NewsCategory("for_you", "Para Você"))
         val enabled = prefs.getStringSet(PrefsKeys.NEWS_CATEGORIES, null)
-            ?: setOf("tech", "esportes", "mundo", "economia", "entretenimento")
+            ?: PrefsKeys.DEFAULT_NEWS_CATEGORIES
         for (category in ALL_CATEGORIES) {
             if (enabled.contains(category.first)) categories.add(NewsCategory(category.first, category.second))
         }
@@ -341,7 +347,7 @@ class HomeActivity : BaseActivity() {
         newsError.findViewById<Button>(R.id.news_retry).setOnClickListener { loadNews(true) }
         loadMoreButton.setOnClickListener { loadMore() }
 
-        loadNews(false)
+        if (showFeed) loadNews(false)
     }
 
     private val ALL_CATEGORIES = listOf(
@@ -387,7 +393,10 @@ class HomeActivity : BaseActivity() {
     }
 
     private fun loadNews(forceRefresh: Boolean) {
-        if (newsSection.visibility != View.VISIBLE) return
+        if (newsSection.visibility != View.VISIBLE) {
+            newsSwipe.isRefreshing = false
+            return
+        }
         val category = categories.getOrNull(selectedCategory)?.id ?: "for_you"
         val source = newsSourceId()
         val cached = NewsRepository.loadCache(this, source, category)
@@ -402,31 +411,53 @@ class HomeActivity : BaseActivity() {
             newsSwipe.isRefreshing = false
             return
         }
-        if (loadingNews) {
-            newsSwipe.isRefreshing = false
-            return
-        }
-        loadingNews = true
+        val token = ++newsRequestSeq
         if (!hasCache) {
             newsProgress.visibility = View.VISIBLE
             showError(false)
         }
-        NewsRepository.fetchNews(feedUrlFor(category)) { items, _ ->
-            loadingNews = false
-            newsSwipe.isRefreshing = false
-            if (isFinishing || isDestroyed) return@fetchNews
+        NewsRepository.fetchNews(feedUrlFor(category)) outer@{ items, _ ->
+            if (isFinishing || isDestroyed) return@outer
+            if (token != newsRequestSeq) return@outer
             val currentCategory = categories.getOrNull(selectedCategory)?.id ?: "for_you"
-            if (currentCategory != category) return@fetchNews
-            newsProgress.visibility = View.GONE
-            if (items != null && items.isNotEmpty()) {
-                NewsRepository.saveCache(this, source, category, items)
-                showError(false)
-                showNews(items)
-            } else if (!hasCache) {
-                showError(true)
-                newsRecycler.visibility = View.GONE
-                loadMoreButton.visibility = View.GONE
+            if (currentCategory != category) return@outer
+            val ok = items != null && items.isNotEmpty()
+            if (ok) {
+                finishNews(category, source, items!!)
+            } else if (source == "google" && !hasCache) {
+                // Google News may fail in some networks; fall back to a public RSS feed.
+                NewsRepository.fetchNews("https://g1.globo.com/rss/g1/") fallback@{ fallbackItems, _ ->
+                    if (isFinishing || isDestroyed) return@fallback
+                    if (token != newsRequestSeq) return@fallback
+                    val cur = categories.getOrNull(selectedCategory)?.id ?: "for_you"
+                    if (cur != category) return@fallback
+                    if (fallbackItems != null && fallbackItems.isNotEmpty()) {
+                        finishNews(category, source, fallbackItems)
+                    } else {
+                        finishNewsFailure(hasCache)
+                    }
+                }
+            } else {
+                finishNewsFailure(hasCache)
             }
+        }
+    }
+
+    private fun finishNews(category: String, source: String, items: List<NewsItem>) {
+        newsProgress.visibility = View.GONE
+        newsSwipe.isRefreshing = false
+        NewsRepository.saveCache(this, source, category, items)
+        showError(false)
+        showNews(items)
+    }
+
+    private fun finishNewsFailure(hasCache: Boolean) {
+        newsProgress.visibility = View.GONE
+        newsSwipe.isRefreshing = false
+        if (!hasCache) {
+            showError(true)
+            newsRecycler.visibility = View.GONE
+            loadMoreButton.visibility = View.GONE
         }
     }
 
@@ -481,8 +512,10 @@ class HomeActivity : BaseActivity() {
                 holder.text.setTextColor(Color.WHITE)
                 holder.text.setTypeface(null, android.graphics.Typeface.BOLD)
             } else {
-                bg.setColor(0xFF1A1A1A.toInt())
-                holder.text.setTextColor(ContextCompat.getColor(this@HomeActivity, R.color.on_surface_muted))
+                bg.setColor(ContextCompat.getColor(this@HomeActivity, R.color.pill_bg))
+                holder.text.setTextColor(
+                    ContextCompat.getColor(this@HomeActivity, R.color.on_surface_muted)
+                )
                 holder.text.setTypeface(null, android.graphics.Typeface.NORMAL)
             }
             holder.text.background = bg
@@ -502,24 +535,25 @@ class HomeActivity : BaseActivity() {
         val showBar = Prefs.get(this).getBoolean(PrefsKeys.SHOW_BOTTOM_BAR, true)
         bottomBar.visibility = if (showBar) View.VISIBLE else View.GONE
 
-        findViewById<View>(R.id.nav_back).setOnClickListener { toastUnavailable() }
+        findViewById<View>(R.id.nav_back).setOnClickListener { finish() }
         findViewById<View>(R.id.nav_forward).setOnClickListener { toastUnavailable() }
         findViewById<View>(R.id.nav_home).setOnClickListener { scroll.smoothScrollTo(0, 0) }
-        findViewById<View>(R.id.nav_share).setOnClickListener { toastUnavailable() }
-        findViewById<View>(R.id.nav_tabs).setOnClickListener { openBrowser(null) }
+        findViewById<View>(R.id.nav_share).setOnClickListener { shareApp() }
+        findViewById<View>(R.id.nav_tabs).setOnClickListener {
+            openBrowser(SearchEngine.homeUrl(this))
+        }
     }
 
     private fun applyDynamicTint() {
         val accent = Prefs.accentColor(this)
         val inactive = ContextCompat.getColor(this, R.color.nav_inactive)
-        val active = ContextCompat.getColor(this, R.color.accent)
 
-        findViewById<ImageView>(R.id.nav_home_icon).setColorFilter(active)
+        findViewById<ImageView>(R.id.nav_home_icon).setColorFilter(accent)
         findViewById<ImageView>(R.id.nav_back_icon).setColorFilter(inactive)
         findViewById<ImageView>(R.id.nav_forward_icon).setColorFilter(inactive)
         findViewById<ImageView>(R.id.nav_share_icon).setColorFilter(inactive)
         findViewById<ImageView>(R.id.nav_tabs_icon).setColorFilter(inactive)
-        findViewById<TextView>(R.id.nav_home_label).setTextColor(active)
+        findViewById<TextView>(R.id.nav_home_label).setTextColor(accent)
         findViewById<TextView>(R.id.nav_back_label).setTextColor(inactive)
         findViewById<TextView>(R.id.nav_forward_label).setTextColor(inactive)
         findViewById<TextView>(R.id.nav_share_label).setTextColor(inactive)
@@ -532,6 +566,18 @@ class HomeActivity : BaseActivity() {
         oval.shape = GradientDrawable.OVAL
         oval.setColor(accent)
         badge.background = oval
+    }
+
+    private fun shareApp() {
+        val send = Intent(Intent.ACTION_SEND).apply {
+            type = "text/plain"
+            putExtra(Intent.EXTRA_TEXT, getString(R.string.share_app_text))
+        }
+        try {
+            startActivity(Intent.createChooser(send, getString(R.string.nav_share)))
+        } catch (_: Throwable) {
+            toastUnavailable()
+        }
     }
 
     private fun maybeBiometric() {

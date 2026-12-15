@@ -31,5 +31,5 @@
         android:maxLines="1"
         android:ellipsize="end"
         android:textSize="12sp"
-        android:textColor="@color/on_background" />
+        android:textColor="?android:attr/textColorPrimary" />
 </LinearLayout>

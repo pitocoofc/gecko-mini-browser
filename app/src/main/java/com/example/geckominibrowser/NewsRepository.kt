@@ -29,8 +29,12 @@ object NewsRepository {
                     connectTimeout = 15000
                     readTimeout = 15000
                     instanceFollowRedirects = true
-                    setRequestProperty("User-Agent", "Mozilla/5.0 (Android) GeckoMiniBrowser/1.2")
+                    setRequestProperty(
+                        "User-Agent",
+                        "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Mobile Safari/537.36"
+                    )
                     setRequestProperty("Accept", "application/rss+xml, application/atom+xml, application/xml, text/xml, */*")
+                    setRequestProperty("Accept-Language", "pt-BR,pt;q=0.9,en;q=0.8")
                 }
                 val code = connection.responseCode
                 if (code in 200..299) {
@@ -82,7 +86,11 @@ object NewsRepository {
                     "link" -> link = parser.nextText().trim()
                     "pubDate" -> pubDate = parser.nextText().trim()
                     "source" -> source = parser.nextText().trim()
-                    "media:content", "enclosure" -> {
+                    "description" -> {
+                        val html = parser.nextText()
+                        if (imageUrl == null) imageUrl = extractImage(html)
+                    }
+                    "media:content", "enclosure", "media:thumbnail" -> {
                         val url = parser.getAttributeValue(null, "url")
                         if (!url.isNullOrBlank() && imageUrl == null) imageUrl = url
                     }
@@ -106,6 +114,14 @@ object NewsRepository {
             pubDate = pubDate,
             imageUrl = imageUrl
         )
+    }
+
+    private val imageRegex = Regex("<img[^>]+src=[\"']([^\"']+)[\"']", RegexOption.IGNORE_CASE)
+
+    private fun extractImage(html: String): String? {
+        val match = imageRegex.find(html) ?: return null
+        val url = match.groupValues.getOrNull(1)?.replace("&amp;", "&")?.trim()
+        return url?.takeIf { it.startsWith("http://") || it.startsWith("https://") }
     }
 
     private fun cacheKey(sourceId: String, categoryId: String) = "${sourceId}_$categoryId"

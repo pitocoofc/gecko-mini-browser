@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.2.1 — Correções da v1.2
+
+- Configurações: tocar numa categoria agora abre a tela da categoria (faltava o callback de navegação do `PreferenceFragmentCompat`).
+- Configurações: botão voltar no topo, título da categoria e retorno pela pilha do Android.
+- Configurações: tema, cor de destaque, cor de fundo, barra de status e tamanho da fonte agora salvam antes de recriar a tela e aplicam na hora.
+- Tema claro de verdade: cores de fundo, cartões, textos e barras passam a usar recursos de dia/noite (`values` / `values-night`).
+- Home: barra de notícias com pull-to-refresh de página inteira (antes o `SwipeRefreshLayout` ficava dentro do `NestedScrollView` e não funcionava).
+- Home: botões Abrir, Compartilhar e Abas deixam de mostrar "indisponível"; Voltar fecha a Home e Abas abre a página inicial do motor de busca.
+- Home: cor de destaque aplicada ao item ativo da barra inferior (antes usava sempre o roxo fixo) e às categorias.
+- Notícias: troca de categoria rápida não deixa mais o carregamento travado; se o Google News falhar na primeira carga, usa o feed do G1 como reserva.
+- Notícias: extrai imagem da descrição RSS quando existe e usa User-Agent de navegador no download do feed.
+- Navegador: HTTPS somente, zoom por pinça, DNT, limpar cookies/cache/histórico ao sair, botão voltar, links externos (perguntar/sempre fora), página inicial e histórico agora têm efeito real.
+- Navegador: preferências do runtime (JavaScript, cookies, rastreadores, HTTPS, zoom) aplicam sem reiniciar o app.
+- Histórico: gravado em SharedPreferences com limite de 200 itens e retenção por dias; "Limpar histórico agora" apaga de verdade.
+- Versão: versionCode 4 / versionName 1.2.1.
+
 ## 1.2 — Home refinada, feed RSS real e Configurações
 
 ### Home
@@ -27,10 +43,10 @@
 - Tema (escuro/claro/sistema), cor de destaque, cor de fundo, tamanho da fonte, barra de status, barra inferior e feed aplicados na hora.
 - Motor de busca com 10 opções (inclui URL personalizada), região e idioma.
 - Limpar cache de notícias, limpar histórico, importar/exportar favoritos (JSON), escolher pasta de downloads e resetar tudo.
-- Aplicados no GeckoView: modo anônimo, bloqueio de rastreadores, cookies, JavaScript, bloqueio de pop-ups, about:config, remote debugging, logs do console, User-Agent desktop/mobile, bloqueio de permissões de conteúdo e FLAG_SECURE.
+- Aplicados no GeckoView: modo anônimo, bloqueio de rastreadores, cookies, JavaScript, bloqueio de pop-ups, about:config, remote debugging, logs do console, User-Agent desktop/mobile, bloqueio de permissões de conteúdo, FLAG_SECURE, HTTPS somente, zoom e limpeza ao sair.
 - Biometria para abrir o app (`BiometricPrompt`).
 - Licenças em `assets/licenses.html` exibidas em WebView.
 
 ### Observações
-- Preferências de leitura/zoom/HTTPS somente, DNT, limpeza automática de cookies/cache ao sair e abertura de links externos ainda ficam apenas salvas, sem efeito no motor nesta versão.
+- Preferências de modo leitura, controles de zoom, DNT, abas (máximo/restaurar), downloads (pasta, Wi-Fi, notificação) e aceleração de hardware continuam apenas salvas.
 - Biometria usa `androidx.biometric:biometric:1.1.0`, pois a versão 1.2.0 não existe no repositório Google Maven.

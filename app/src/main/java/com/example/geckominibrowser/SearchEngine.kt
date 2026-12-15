@@ -3,17 +3,17 @@ package com.example.geckominibrowser
 import android.content.Context
 import android.net.Uri
 
-enum class SearchEngine(val template: String) {
-    GOOGLE("https://www.google.com/search?q=%s"),
-    DUCKDUCKGO("https://duckduckgo.com/?q=%s"),
-    BING("https://www.bing.com/search?q=%s"),
-    BRAVE("https://search.brave.com/search?q=%s"),
-    STARTPAGE("https://www.startpage.com/sp/search?query=%s"),
-    YAHOO("https://search.yahoo.com/search?p=%s"),
-    ECOSIA("https://www.ecosia.org/search?q=%s"),
-    QWANT("https://www.qwant.com/?q=%s"),
-    YANDEX("https://yandex.com/search/?text=%s"),
-    CUSTOM("");
+enum class SearchEngine(val template: String, val home: String) {
+    GOOGLE("https://www.google.com/search?q=%s", "https://www.google.com"),
+    DUCKDUCKGO("https://duckduckgo.com/?q=%s", "https://duckduckgo.com"),
+    BING("https://www.bing.com/search?q=%s", "https://www.bing.com"),
+    BRAVE("https://search.brave.com/search?q=%s", "https://search.brave.com"),
+    STARTPAGE("https://www.startpage.com/sp/search?query=%s", "https://www.startpage.com"),
+    YAHOO("https://search.yahoo.com/search?p=%s", "https://search.yahoo.com"),
+    ECOSIA("https://www.ecosia.org/search?q=%s", "https://www.ecosia.org"),
+    QWANT("https://www.qwant.com/?q=%s", "https://www.qwant.com"),
+    YANDEX("https://yandex.com/search/?text=%s", "https://yandex.com"),
+    CUSTOM("", "");
 
     companion object {
         fun fromName(name: String?): SearchEngine =
@@ -43,6 +43,23 @@ enum class SearchEngine(val template: String) {
                 extra.append("gl=").append(region)
             }
             return if (extra.isEmpty()) template else template + sep + extra
+        }
+
+        /** Home page of the configured search engine. */
+        fun homeUrl(context: Context): String {
+            val prefs = Prefs.get(context)
+            val engine = fromName(prefs.getString(PrefsKeys.SEARCH_ENGINE, "GOOGLE"))
+            if (engine != CUSTOM && engine.home.isNotBlank()) return engine.home
+            val custom = prefs.getString(PrefsKeys.SEARCH_ENGINE_CUSTOM, "") ?: ""
+            val uri = try {
+                Uri.parse(custom)
+            } catch (_: Throwable) {
+                null
+            }
+            if (uri != null && !uri.host.isNullOrBlank()) {
+                return "${uri.scheme ?: "https"}://${uri.host}"
+            }
+            return GOOGLE.home
         }
 
         /** Builds a URL from free text using the search engine from the settings. */

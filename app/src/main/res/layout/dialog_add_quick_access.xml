@@ -15,8 +15,8 @@
         android:hint="@string/quick_name"
         android:inputType="text"
         android:singleLine="true"
-        android:textColor="@color/on_background"
-        android:textColorHint="@color/on_surface_muted" />
+        android:textColor="?android:attr/textColorPrimary"
+        android:textColorHint="?android:attr/textColorHint" />
 
     <EditText
         android:id="@+id/quick_url_input"
@@ -26,6 +26,6 @@
         android:hint="@string/quick_url"
         android:inputType="textUri"
         android:singleLine="true"
-        android:textColor="@color/on_background"
-        android:textColorHint="@color/on_surface_muted" />
+        android:textColor="?android:attr/textColorPrimary"
+        android:textColorHint="?android:attr/textColorHint" />
 </LinearLayout>

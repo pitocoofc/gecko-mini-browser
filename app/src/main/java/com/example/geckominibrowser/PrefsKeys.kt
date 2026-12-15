@@ -78,7 +78,10 @@ object PrefsKeys {
     const val ACTION_IMPORT_FAVORITES = "action_import_favorites"
 
     const val QUICK_ACCESS = "pref_quick_access_json"
+    const val HISTORY = "history_entries"
     const val NEWS_PAGE_SIZE = 15
+
+    val DEFAULT_NEWS_CATEGORIES = setOf("tech", "esportes", "mundo", "economia", "entretenimento")
 }
 
 object Prefs {

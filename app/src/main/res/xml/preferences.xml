@@ -30,8 +30,7 @@
 
         <SeekBarPreference
             android:key="pref_font_scale"
-            android:title="Tamanho da fonte da interface"
-            android:summary="%d%%"
+            android:title="Tamanho da fonte da interface (80% a 130%)"
             app:min="80"
             android:max="130"
             android:defaultValue="100"

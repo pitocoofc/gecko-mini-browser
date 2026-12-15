@@ -69,9 +69,9 @@ data class NewsItem(
             val hours = minutes / 60L
             if (hours < 24L) return "há ${hours}h"
             val days = hours / 24L
-            if (days < 30L) return "há ${days}d"
-            val months = days / 30L
-            return "há ${months}meses"
+            if (days < 30L) return if (days == 1L) "há 1 dia" else "há ${days} dias"
+            val months = (days / 30L).coerceAtLeast(1L)
+            return if (months == 1L) "há 1 mês" else "há $months meses"
         }
     }
 }
