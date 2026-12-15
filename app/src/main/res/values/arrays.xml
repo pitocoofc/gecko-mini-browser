@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string-array name="theme_labels">
+        <item>Escuro (padrão)</item>
+        <item>Claro</item>
+        <item>Seguir sistema</item>
+    </string-array>
+    <string-array name="theme_values">
+        <item>dark</item>
+        <item>light</item>
+        <item>system</item>
+    </string-array>
+
+    <string-array name="accent_labels">
+        <item>Roxo (padrão)</item>
+        <item>Azul</item>
+        <item>Verde</item>
+        <item>Laranja</item>
+        <item>Rosa</item>
+    </string-array>
+    <string-array name="accent_values">
+        <item>purple</item>
+        <item>blue</item>
+        <item>green</item>
+        <item>orange</item>
+        <item>pink</item>
+    </string-array>
+
+    <string-array name="background_labels">
+        <item>Preto puro (#000000)</item>
+        <item>Cinza escuro (#0A0A0A, padrão)</item>
+        <item>Grafite (#121212)</item>
+    </string-array>
+    <string-array name="background_values">
+        <item>black</item>
+        <item>dark_gray</item>
+        <item>graphite</item>
+    </string-array>
+
+    <string-array name="statusbar_labels">
+        <item>Transparente (padrão)</item>
+        <item>Colorida</item>
+    </string-array>
+    <string-array name="statusbar_values">
+        <item>transparent</item>
+        <item>colored</item>
+    </string-array>
+
+    <string-array name="search_engine_labels">
+        <item>Google (padrão)</item>
+        <item>DuckDuckGo</item>
+        <item>Bing</item>
+        <item>Brave Search</item>
+        <item>Startpage</item>
+        <item>Yahoo</item>
+        <item>Ecosia</item>
+        <item>Qwant</item>
+        <item>Yandex</item>
+        <item>Personalizado</item>
+    </string-array>
+    <string-array name="search_engine_values">
+        <item>GOOGLE</item>
+        <item>DUCKDUCKGO</item>
+        <item>BING</item>
+        <item>BRAVE</item>
+        <item>STARTPAGE</item>
+        <item>YAHOO</item>
+        <item>ECOSIA</item>
+        <item>QWANT</item>
+        <item>YANDEX</item>
+        <item>CUSTOM</item>
+    </string-array>
+
+    <string-array name="region_labels">
+        <item>Brasil (padrão)</item>
+        <item>EUA</item>
+        <item>Portugal</item>
+        <item>Sem preferência</item>
+    </string-array>
+    <string-array name="region_values">
+        <item>BR</item>
+        <item>US</item>
+        <item>PT</item>
+        <item></item>
+    </string-array>
+
+    <string-array name="search_lang_labels">
+        <item>Português (padrão)</item>
+        <item>Inglês</item>
+        <item>Espanhol</item>
+    </string-array>
+    <string-array name="search_lang_values">
+        <item>pt</item>
+        <item>en</item>
+        <item>es</item>
+    </string-array>
+
+    <string-array name="homepage_labels">
+        <item>Home (padrão)</item>
+        <item>Nova aba</item>
+        <item>URL personalizada</item>
+    </string-array>
+    <string-array name="homepage_values">
+        <item>home</item>
+        <item>newtab</item>
+        <item>custom</item>
+    </string-array>
+
+    <string-array name="back_labels">
+        <item>Voltar na página / Home (padrão)</item>
+        <item>Sempre voltar para Home</item>
+        <item>Fechar app</item>
+    </string-array>
+    <string-array name="back_values">
+        <item>page</item>
+        <item>home</item>
+        <item>close</item>
+    </string-array>
+
+    <string-array name="external_labels">
+        <item>Perguntar</item>
+        <item>Sempre no app (padrão)</item>
+        <item>Sempre no navegador externo</item>
+    </string-array>
+    <string-array name="external_values">
+        <item>ask</item>
+        <item>app</item>
+        <item>external</item>
+    </string-array>
+
+    <string-array name="cookie_labels">
+        <item>Todos</item>
+        <item>Apenas do site (padrão)</item>
+        <item>Nenhum</item>
+    </string-array>
+    <string-array name="cookie_values">
+        <item>all</item>
+        <item>site</item>
+        <item>none</item>
+    </string-array>
+
+    <string-array name="user_agent_labels">
+        <item>Padrão (mobile)</item>
+        <item>Desktop</item>
+        <item>Personalizado</item>
+    </string-array>
+    <string-array name="user_agent_values">
+        <item>mobile</item>
+        <item>desktop</item>
+        <item>custom</item>
+    </string-array>
+
+    <string-array name="news_source_labels">
+        <item>Google News (padrão)</item>
+        <item>G1</item>
+        <item>BBC Brasil</item>
+        <item>Reuters</item>
+        <item>Personalizado</item>
+    </string-array>
+    <string-array name="news_source_values">
+        <item>google</item>
+        <item>g1</item>
+        <item>bbc</item>
+        <item>reuters</item>
+        <item>custom</item>
+    </string-array>
+
+    <string-array name="news_category_labels">
+        <item>Tech</item>
+        <item>Esportes</item>
+        <item>Mundo</item>
+        <item>Economia</item>
+        <item>Entretenimento</item>
+        <item>Ciência</item>
+        <item>Saúde</item>
+    </string-array>
+    <string-array name="news_category_values">
+        <item>tech</item>
+        <item>esportes</item>
+        <item>mundo</item>
+        <item>economia</item>
+        <item>entretenimento</item>
+        <item>ciencia</item>
+        <item>saude</item>
+    </string-array>
+
+    <string-array name="news_refresh_labels">
+        <item>Nunca</item>
+        <item>A cada 30 minutos</item>
+        <item>A cada 1h (padrão)</item>
+        <item>A cada 6h</item>
+        <item>Ao abrir o app</item>
+    </string-array>
+    <string-array name="news_refresh_values">
+        <item>never</item>
+        <item>30</item>
+        <item>60</item>
+        <item>360</item>
+        <item>start</item>
+    </string-array>
+
+    <string-array name="news_lang_labels">
+        <item>Português (padrão)</item>
+        <item>Inglês</item>
+    </string-array>
+    <string-array name="news_lang_values">
+        <item>pt</item>
+        <item>en</item>
+    </string-array>
+
+</resources>

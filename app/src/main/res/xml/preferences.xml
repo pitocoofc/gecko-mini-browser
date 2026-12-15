@@ -1,0 +1,386 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <!-- 1. Aparência -->
+    <PreferenceScreen android:title="Aparência" android:key="cat_appearance">
+        <ListPreference
+            android:key="pref_theme"
+            android:title="Tema"
+            android:summary="%s"
+            android:entries="@array/theme_labels"
+            android:entryValues="@array/theme_values"
+            android:defaultValue="dark" />
+
+        <ListPreference
+            android:key="pref_accent"
+            android:title="Cor de destaque"
+            android:summary="%s"
+            android:entries="@array/accent_labels"
+            android:entryValues="@array/accent_values"
+            android:defaultValue="purple" />
+
+        <ListPreference
+            android:key="pref_background"
+            android:title="Cor de fundo"
+            android:summary="%s"
+            android:entries="@array/background_labels"
+            android:entryValues="@array/background_values"
+            android:defaultValue="dark_gray" />
+
+        <SeekBarPreference
+            android:key="pref_font_scale"
+            android:title="Tamanho da fonte da interface"
+            android:summary="%d%%"
+            app:min="80"
+            android:max="130"
+            android:defaultValue="100"
+            app:showSeekBarValue="true" />
+
+        <ListPreference
+            android:key="pref_status_bar"
+            android:title="Modo de exibição da barra de status"
+            android:summary="%s"
+            android:entries="@array/statusbar_labels"
+            android:entryValues="@array/statusbar_values"
+            android:defaultValue="transparent" />
+
+        <SwitchPreferenceCompat
+            android:key="pref_show_bottom_bar"
+            android:title="Mostrar barra inferior na Home"
+            android:defaultValue="true" />
+
+        <SwitchPreferenceCompat
+            android:key="pref_show_feed"
+            android:title="Mostrar feed de notícias na Home"
+            android:defaultValue="true" />
+    </PreferenceScreen>
+
+    <!-- 2. Pesquisa -->
+    <PreferenceScreen android:title="Pesquisa" android:key="cat_search">
+        <ListPreference
+            android:key="pref_search_engine"
+            android:title="Motor de busca padrão"
+            android:summary="%s"
+            android:entries="@array/search_engine_labels"
+            android:entryValues="@array/search_engine_values"
+            android:defaultValue="GOOGLE" />
+
+        <EditTextPreference
+            android:key="pref_search_engine_custom"
+            android:title="URL do motor personalizado"
+            android:summary="Use %s onde vai a pesquisa"
+            android:defaultValue="https://www.google.com/search?q=%s" />
+
+        <SwitchPreferenceCompat
+            android:key="pref_suggestions"
+            android:title="Sugestões de pesquisa"
+            android:defaultValue="true" />
+
+        <SwitchPreferenceCompat
+            android:key="pref_open_new_tab"
+            android:title="Abrir resultados em nova aba"
+            android:defaultValue="false" />
+
+        <ListPreference
+            android:key="pref_region"
+            android:title="Região de pesquisa"
+            android:summary="%s"
+            android:entries="@array/region_labels"
+            android:entryValues="@array/region_values"
+            android:defaultValue="BR" />
+
+        <ListPreference
+            android:key="pref_search_lang"
+            android:title="Idioma dos resultados"
+            android:summary="%s"
+            android:entries="@array/search_lang_labels"
+            android:entryValues="@array/search_lang_values"
+            android:defaultValue="pt" />
+    </PreferenceScreen>
+
+    <!-- 3. Navegação -->
+    <PreferenceScreen android:title="Navegação" android:key="cat_navigation">
+        <ListPreference
+            android:key="pref_homepage"
+            android:title="Página inicial"
+            android:summary="%s"
+            android:entries="@array/homepage_labels"
+            android:entryValues="@array/homepage_values"
+            android:defaultValue="home" />
+
+        <EditTextPreference
+            android:key="pref_homepage_url"
+            android:title="URL da página inicial"
+            android:defaultValue="https://www.google.com" />
+
+        <ListPreference
+            android:key="pref_back_behavior"
+            android:title="Botão voltar do sistema"
+            android:summary="%s"
+            android:entries="@array/back_labels"
+            android:entryValues="@array/back_values"
+            android:defaultValue="page" />
+
+        <ListPreference
+            android:key="pref_external_links"
+            android:title="Abrir links externos"
+            android:summary="%s"
+            android:entries="@array/external_labels"
+            android:entryValues="@array/external_values"
+            android:defaultValue="app" />
+
+        <SwitchPreferenceCompat
+            android:key="pref_block_popups"
+            android:title="Bloquear pop-ups"
+            android:defaultValue="true" />
+
+        <SwitchPreferenceCompat
+            android:key="pref_block_trackers"
+            android:title="Bloquear rastreadores"
+            android:summary="Proteção contra rastreamento estrita"
+            android:defaultValue="true" />
+
+        <SwitchPreferenceCompat
+            android:key="pref_javascript"
+            android:title="Permitir JavaScript"
+            android:defaultValue="true" />
+
+        <ListPreference
+            android:key="pref_cookies"
+            android:title="Permitir cookies"
+            android:summary="%s"
+            android:entries="@array/cookie_labels"
+            android:entryValues="@array/cookie_values"
+            android:defaultValue="site" />
+
+        <SwitchPreferenceCompat
+            android:key="pref_pinch_zoom"
+            android:title="Permitir zoom por pinça"
+            android:defaultValue="true" />
+
+        <SwitchPreferenceCompat
+            android:key="pref_zoom_controls"
+            android:title="Mostrar controles de zoom"
+            android:defaultValue="true" />
+
+        <SwitchPreferenceCompat
+            android:key="pref_reader_mode"
+            android:title="Modo leitura"
+            android:defaultValue="false" />
+
+        <ListPreference
+            android:key="pref_user_agent"
+            android:title="User-Agent"
+            android:summary="%s"
+            android:entries="@array/user_agent_labels"
+            android:entryValues="@array/user_agent_values"
+            android:defaultValue="mobile" />
+
+        <EditTextPreference
+            android:key="pref_user_agent_custom"
+            android:title="User-Agent personalizado"
+            android:defaultValue="Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 GeckoView/121.0" />
+    </PreferenceScreen>
+
+    <!-- 4. Privacidade e segurança -->
+    <PreferenceScreen android:title="Privacidade e segurança" android:key="cat_privacy">
+        <SwitchPreferenceCompat
+            android:key="pref_block_ads"
+            android:title="Bloqueio de anúncios"
+            android:defaultValue="true" />
+
+        <SwitchPreferenceCompat
+            android:key="pref_incognito"
+            android:title="Modo anônimo"
+            android:summary="Limpa cookies e cache ao fechar a sessão"
+            android:defaultValue="false" />
+
+        <SwitchPreferenceCompat
+            android:key="pref_clear_cookies"
+            android:title="Limpar cookies ao sair"
+            android:defaultValue="false" />
+
+        <SwitchPreferenceCompat
+            android:key="pref_clear_cache"
+            android:title="Limpar cache ao sair"
+            android:defaultValue="false" />
+
+        <SwitchPreferenceCompat
+            android:key="pref_clear_history"
+            android:title="Limpar histórico ao sair"
+            android:defaultValue="false" />
+
+        <SwitchPreferenceCompat
+            android:key="pref_https_only"
+            android:title="HTTPS somente"
+            android:defaultValue="false" />
+
+        <SwitchPreferenceCompat
+            android:key="pref_warn_certs"
+            android:title="Avisar sobre certificados inválidos"
+            android:defaultValue="true" />
+
+        <SwitchPreferenceCompat
+            android:key="pref_biometric"
+            android:title="Biometria para abrir o app"
+            android:defaultValue="false" />
+
+        <SwitchPreferenceCompat
+            android:key="pref_secure_screen"
+            android:title="Captura de tela bloqueada"
+            android:defaultValue="false" />
+
+        <SwitchPreferenceCompat
+            android:key="pref_block_camera"
+            android:title="Bloquear câmera/microfone"
+            android:defaultValue="false" />
+
+        <SwitchPreferenceCompat
+            android:key="pref_dnt"
+            android:title="DNT (Do Not Track)"
+            android:defaultValue="true" />
+    </PreferenceScreen>
+
+    <!-- 5. Notícias -->
+    <PreferenceScreen android:title="Notícias" android:key="cat_news">
+        <ListPreference
+            android:key="pref_news_source"
+            android:title="Fonte padrão"
+            android:summary="%s"
+            android:entries="@array/news_source_labels"
+            android:entryValues="@array/news_source_values"
+            android:defaultValue="google" />
+
+        <EditTextPreference
+            android:key="pref_news_source_custom"
+            android:title="URL RSS personalizada"
+            android:defaultValue="https://news.google.com/rss?hl=pt-BR&amp;gl=BR&amp;ceid=BR:pt-419" />
+
+        <MultiSelectListPreference
+            android:key="pref_news_categories"
+            android:title="Categorias visíveis"
+            android:entries="@array/news_category_labels"
+            android:entryValues="@array/news_category_values" />
+
+        <ListPreference
+            android:key="pref_news_refresh"
+            android:title="Atualizar automaticamente"
+            android:summary="%s"
+            android:entries="@array/news_refresh_labels"
+            android:entryValues="@array/news_refresh_values"
+            android:defaultValue="60" />
+
+        <SwitchPreferenceCompat
+            android:key="pref_news_images"
+            android:title="Mostrar imagens"
+            android:defaultValue="true" />
+
+        <ListPreference
+            android:key="pref_news_lang"
+            android:title="Idioma do feed"
+            android:summary="%s"
+            android:entries="@array/news_lang_labels"
+            android:entryValues="@array/news_lang_values"
+            android:defaultValue="pt" />
+
+        <Preference android:key="action_clear_news_cache" android:title="Limpar cache de notícias" />
+    </PreferenceScreen>
+
+    <!-- 6. Abas e histórico -->
+    <PreferenceScreen android:title="Abas e histórico" android:key="cat_tabs">
+        <SeekBarPreference
+            android:key="pref_max_tabs"
+            android:title="Máximo de abas abertas"
+            app:min="1"
+            android:max="50"
+            android:defaultValue="10"
+            app:showSeekBarValue="true" />
+
+        <SwitchPreferenceCompat
+            android:key="pref_restore_tabs"
+            android:title="Reabrir abas ao iniciar"
+            android:defaultValue="true" />
+
+        <SwitchPreferenceCompat
+            android:key="pref_save_history"
+            android:title="Salvar histórico"
+            android:defaultValue="true" />
+
+        <SeekBarPreference
+            android:key="pref_history_days"
+            android:title="Dias de retenção do histórico"
+            app:min="1"
+            android:max="90"
+            android:defaultValue="30"
+            app:showSeekBarValue="true" />
+
+        <Preference android:key="action_clear_history" android:title="Limpar histórico agora" />
+        <Preference android:key="action_export_favorites" android:title="Exportar favoritos" />
+        <Preference android:key="action_import_favorites" android:title="Importar favoritos" />
+    </PreferenceScreen>
+
+    <!-- 7. Downloads -->
+    <PreferenceScreen android:title="Downloads" android:key="cat_downloads">
+        <Preference android:key="pref_download_dir" android:title="Pasta de downloads" android:summary="Escolher pasta" />
+
+        <SwitchPreferenceCompat
+            android:key="pref_ask_download_dir"
+            android:title="Perguntar onde salvar"
+            android:defaultValue="false" />
+
+        <SwitchPreferenceCompat
+            android:key="pref_wifi_only"
+            android:title="Baixar apenas via Wi-Fi"
+            android:defaultValue="false" />
+
+        <SwitchPreferenceCompat
+            android:key="pref_download_notify"
+            android:title="Notificar ao concluir"
+            android:defaultValue="true" />
+    </PreferenceScreen>
+
+    <!-- 8. Avançado -->
+    <PreferenceScreen android:title="Avançado" android:key="cat_advanced">
+        <SwitchPreferenceCompat
+            android:key="pref_about_config"
+            android:title="Ativar about:config"
+            android:summary="Abrir about:config no navegador"
+            android:defaultValue="false" />
+
+        <Preference
+            android:key="pref_gecko_version"
+            android:title="Motor de renderização"
+            android:summary="GeckoView 121" />
+
+        <SwitchPreferenceCompat
+            android:key="pref_hw_accel"
+            android:title="Forçar aceleração de hardware"
+            android:defaultValue="true" />
+
+        <SwitchPreferenceCompat
+            android:key="pref_remote_debug"
+            android:title="Remote debugging"
+            android:summary="Requer reiniciar o app"
+            android:defaultValue="false" />
+
+        <SwitchPreferenceCompat
+            android:key="pref_console_logs"
+            android:title="Logs do console"
+            android:summary="Requer reiniciar o app"
+            android:defaultValue="false" />
+
+        <Preference android:key="action_reset" android:title="Resetar configurações" />
+    </PreferenceScreen>
+
+    <!-- 9. Sobre -->
+    <PreferenceScreen android:title="Sobre" android:key="cat_about">
+        <Preference android:key="pref_about_version" android:title="Versão do app" />
+        <Preference android:key="pref_geckoview_version" android:title="Versão do GeckoView" />
+        <Preference android:key="action_licenses" android:title="Licenças open-source" />
+        <Preference android:key="action_privacy" android:title="Política de privacidade" />
+        <Preference android:key="action_feedback" android:title="Enviar feedback" />
+        <Preference android:key="action_rate" android:title="Avaliar o app" />
+    </PreferenceScreen>
+
+</PreferenceScreen>

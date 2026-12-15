@@ -6,6 +6,39 @@
     <string name="header_search_hint">Pesquisar ou digitar URL</string>
     <string name="quick_access">Acesso Rápido</string>
     <string name="favorites">Favoritos</string>
-    <string name="discover">Descobrir</string>
+    <string name="discover">Notícias</string>
     <string name="discover_subtitle">Tendências e Notícias</string>
+
+    <string name="settings">Configurações</string>
+    <string name="nav_home">Início</string>
+    <string name="nav_back">Voltar</string>
+    <string name="nav_forward">Avançar</string>
+    <string name="nav_share">Compartilhar</string>
+    <string name="nav_tabs">Abas</string>
+
+    <string name="news_empty">Não foi possível carregar as notícias</string>
+    <string name="news_retry">Tentar novamente</string>
+    <string name="news_load_more">Carregar mais</string>
+    <string name="news_loading">Carregando notícias…</string>
+    <string name="nav_unavailable">Disponível durante a navegação</string>
+
+    <string name="quick_add">Adicionar</string>
+    <string name="quick_add_title">Novo atalho</string>
+    <string name="quick_edit_title">Editar atalho</string>
+    <string name="quick_name">Nome</string>
+    <string name="quick_url">URL</string>
+    <string name="quick_edit">Editar</string>
+    <string name="quick_remove">Remover</string>
+    <string name="quick_invalid">Preencha nome e URL</string>
+    <string name="save">Salvar</string>
+    <string name="cancel">Cancelar</string>
+
+    <string name="settings_title">Configurações</string>
+    <string name="reset_title">Resetar configurações</string>
+    <string name="reset_message">Isto apaga todas as preferências do app. Continuar?</string>
+    <string name="reset_done">Configurações restauradas</string>
+    <string name="news_cache_cleared">Cache de notícias apagado</string>
+    <string name="history_cleared">Histórico limpo</string>
+    <string name="biometric_title">Desbloquear o navegador</string>
+    <string name="biometric_subtitle">Confirme sua identidade</string>
 </resources>

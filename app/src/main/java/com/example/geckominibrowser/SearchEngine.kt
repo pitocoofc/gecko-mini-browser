@@ -1,5 +1,58 @@
 package com.example.geckominibrowser
 
+import android.content.Context
+import android.net.Uri
+
 enum class SearchEngine(val template: String) {
-    GOOGLE("https://www.google.com/search?q=%s")
+    GOOGLE("https://www.google.com/search?q=%s"),
+    DUCKDUCKGO("https://duckduckgo.com/?q=%s"),
+    BING("https://www.bing.com/search?q=%s"),
+    BRAVE("https://search.brave.com/search?q=%s"),
+    STARTPAGE("https://www.startpage.com/sp/search?query=%s"),
+    YAHOO("https://search.yahoo.com/search?p=%s"),
+    ECOSIA("https://www.ecosia.org/search?q=%s"),
+    QWANT("https://www.qwant.com/?q=%s"),
+    YANDEX("https://yandex.com/search/?text=%s"),
+    CUSTOM("");
+
+    companion object {
+        fun fromName(name: String?): SearchEngine =
+            values().firstOrNull { it.name == name } ?: GOOGLE
+
+        /** Returns the configured search URL template with %s as the query placeholder. */
+        fun templateFor(context: Context): String {
+            val prefs = Prefs.get(context)
+            val engine = fromName(prefs.getString(PrefsKeys.SEARCH_ENGINE, "GOOGLE"))
+            var template = if (engine == CUSTOM) {
+                prefs.getString(PrefsKeys.SEARCH_ENGINE_CUSTOM, GOOGLE.template) ?: GOOGLE.template
+            } else {
+                engine.template
+            }
+            template = template.trim()
+            if (template.isEmpty()) template = GOOGLE.template
+            if (!template.contains("%s")) {
+                template = if (template.contains("?")) "$template=%s" else "${template.trimEnd('/')}/search?q=%s"
+            }
+            val lang = prefs.getString(PrefsKeys.SEARCH_LANG, "pt") ?: "pt"
+            val region = prefs.getString(PrefsKeys.REGION, "BR") ?: "BR"
+            val sep = if (template.contains("?")) "&" else "?"
+            val extra = StringBuilder()
+            if (lang.isNotBlank()) extra.append("hl=").append(lang)
+            if (region.isNotBlank()) {
+                if (extra.isNotEmpty()) extra.append("&")
+                extra.append("gl=").append(region)
+            }
+            return if (extra.isEmpty()) template else template + sep + extra
+        }
+
+        /** Builds a URL from free text using the search engine from the settings. */
+        fun buildUrl(context: Context, input: String): String {
+            val value = input.trim()
+            return when {
+                value.startsWith("http://") || value.startsWith("https://") -> value
+                value.contains(".") && !value.contains(" ") -> "https://$value"
+                else -> templateFor(context).format(Uri.encode(value))
+            }
+        }
+    }
 }
